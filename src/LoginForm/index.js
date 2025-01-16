@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import './LoginForm.css'
 import { getUsers } from '../api';
@@ -7,6 +8,7 @@ function LoginForm() {
     const [users, setUsers] = React.useState([]);
     const [username, setUsername] = React.useState(""); 
     const [password, setPassword] = React.useState("");
+    const navigate = useNavigate();
 
     // Función para manejar el click del botón
     const handleLoginClick = async () => {
@@ -24,6 +26,7 @@ function LoginForm() {
 
         if (userFound) {
             console.log("¡Ingreso!"); // Usuario y contraseña coinciden
+            navigate('/dashboard');
         } else {
             console.log("Usuario o contraseña incorrectos."); // No coinciden
             console.log("usuario escrito: ", username);
